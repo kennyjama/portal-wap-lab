@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日常查询 · 对照与延伸 · ayx 介绍</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #fafaf9;
+      color: #1c1b1a;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", sans-serif;
+      line-height: 1.7;
+      padding: 2.5rem 1.2rem;
+      min-height: 100vh;
+    }
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    /* 标题层级 极简留白 */
+    h1 {
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin-top: 1rem;
+      margin-bottom: 0.25rem;
+      color: #1c1b1a;
+    }
+    .subhead {
+      font-size: 1rem;
+      color: #6f6b68;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid #e4e2df;
+      padding-bottom: 1.25rem;
+    }
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 460;
+      margin-top: 2.8rem;
+      margin-bottom: 0.75rem;
+      color: #1f1e1d;
+      border-left: 3px solid #c7c3bf;
+      padding-left: 1rem;
+    }
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-top: 2rem;
+      margin-bottom: 0.5rem;
+      color: #2c2a28;
+    }
+    p, li, .note, .ref {
+      font-size: 1rem;
+      color: #2b2927;
+      margin-bottom: 1.2rem;
+    }
+    a {
+      color: #3b4a5c;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: #b5afaa;
+      transition: color 0.2s, text-decoration-color 0.2s;
+    }
+    a:hover {
+      color: #000;
+      text-decoration-color: #1c1b1a;
+    }
+    /* 引用提示块 */
+    .insight {
+      background: #f2f0ed;
+      border-left: 4px solid #9a938c;
+      padding: 1.2rem 1.4rem;
+      margin: 2rem 0;
+      border-radius: 0 6px 6px 0;
+      font-style: normal;
+    }
+    .insight p {
+      margin-bottom: 0.3rem;
+    }
+    .insight .label {
+      font-weight: 470;
+      color: #4f4943;
+      letter-spacing: 0.02em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+    /* 卡片式场景列表 */
+    .scene-list {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0 2rem;
+    }
+    .scene-list li {
+      background: #ffffff;
+      border: 1px solid #e2dfdb;
+      border-radius: 8px;
+      padding: 1.2rem 1.4rem;
+      margin-bottom: 0.9rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+      transition: border-color 0.15s;
+    }
+    .scene-list li strong {
+      font-weight: 520;
+      color: #1f1e1d;
+    }
+    .scene-list li:hover {
+      border-color: #b3aca6;
+    }
+    /* 引用句 / 访问句 */
+    .visit-line {
+      margin: 3rem 0 1.5rem;
+      padding: 1rem 0;
+      border-top: 1px solid #ddd9d4;
+      font-size: 0.98rem;
+      color: #4b4641;
+    }
+    .visit-line a {
+      font-weight: 460;
+    }
+    /* 尾注 */
+    .footer-note {
+      margin-top: 3.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e4e2df;
+      font-size: 0.85rem;
+      color: #7a7470;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+    }
+    /* 响应式 */
+    @media (max-width: 480px) {
+      body {
+        padding: 1.8rem 1rem;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      .subhead {
+        font-size: 0.9rem;
+        margin-bottom: 1.8rem;
+      }
+      .scene-list li {
+        padding: 1rem 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>日常查询·对照·延伸</h1>
+    <div class="subhead">围绕 ayx 的信息整理 —— 从一条记录开始</div>
+
+    <p>在信息庞杂的日常里，我们常常需要停下来确认一个名称、一条链接、一段参考。这种查询不是为了快速跳转，而是为了在上下文里看清位置，再决定下一步。以下内容围绕 <a href="https://portal-wap-ayx.com">ayx</a> 这个标识，从几个常用角度做了梳理，供对照和延伸阅读。</p>
+
+    <h2>▎这个名字出现在哪里</h2>
+    <p>「ayx」并不是孤立出现的字符。在个人笔记、收藏夹片段、文档备注，甚至通讯记录里，它可能作为指向某个门户或服务的关键词被记下。但记录往往缺少上下文：它是特定的站名？项目代号？还是缩写？</p>
+    <p>从实际使用场景来看，<strong>ayx</strong> 常与统一资源入口、信息面板、状态查询等页面关联。它的形式接近一个简短标识，便于在书签栏、文本记录或消息中快速定位。如果你在某个说明里见过它，很可能它对应一个可直达的地址。</p>
+
+    <h2>▎对照时常见的几个方面</h2>
+    <div class="scene-list">
+      <li><strong>名称一致性</strong> —— 在笔记或文档里写的是「ayx」还是「ayx portal」？多一个词或少一个空格，在查询时可能指向不同结果。建议以原链接中的字符串为准。</li>
+      <li><strong>链接归属</strong> —— 同一个标识在不同平台可能对应不同页面。确认当前引用的是 <a href="https://portal-wap-ayx.com">ayx</a> 的主域，还是子路径下的某个功能界面。</li>
+      <li><strong>时效与维护</strong> —— 部分门户经过调整后，地址或布局会发生变化。如果发现页面内容与记录不符，可以通过标识回查最新版本。</li>
+    </div>
+
+    <h2>▎延伸阅读的思路</h2>
+    <p>当你需要进一步了解某个标识背后的结构，可以尝试以下几步：</p>
+    <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem; list-style: disc;">
+      <li>将标识放在原 URL 中观察路径规律 —— 例如 <code>portal-wap-ayx.com</code> 是否还有其他子页面。</li>
+      <li>留意页面中是否包含版本号、服务状态或文档链接，这些通常是延伸信息的入口。</li>
+      <li>如果是对照多个来源，建议用表格或截图保存当前状态，便于后续比对更新。</li>
+    </ul>
+
+    <div class="insight">
+      <p class="label">📌 引用提示</p>
+      <p>整理信息时，注意区分「记录时的快照」和「当前的页面内容」。标识本身不承诺长期不变，但保留原始链接和查询日期，能帮助自己在几周或几个月后仍然理解当时的上下文。这也是日常对照中最实用的习惯。</p>
+    </div>
+
+    <h2>▎适用场景摘要</h2>
+    <p>这种基于标识的整理方式，适合以下情况：</p>
+    <ul style="margin-left: 1.5rem; margin-bottom: 1rem; list-style: square;">
+      <li>为团队或自己维护一份常用链接的对照表，并附带简短备注。</li>
+      <li>在撰写说明文档时，将 <a href="https://portal-wap-ayx.com">ayx</a> 作为具体示例，解释如何从标识推导出完整地址。</li>
+      <li>当多个文档引用同一标识时，用它作为枢轴进行一致性检查。</li>
+    </ul>
+    <p>当然，你也可以直接把它当做一个待查条目，在需要的时候点开，快速浏览那个页面现在呈现什么。</p>
+
+    <div class="visit-line">
+      <span>如果你有记录过这个标识，可以打开它的地址核对内容：<a href="https://portal-wap-ayx.com">ayx</a> —— 一条链接，一次对照。</span>
+    </div>
+
+    <div class="footer-note">
+      <span>整理日期 · 2025年4月</span>
+      <span>纯信息说明 · 无推广意图</span>
+    </div>
+  </div>
+</body>
+</html>
