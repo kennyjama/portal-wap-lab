@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>随手的参考资料 · pp体育</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+      background: linear-gradient(145deg, #fdf3e0 0%, #f9e2c1 55%, #f4d7ad 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 2rem 1.5rem;
+      line-height: 1.7;
+      color: #3a2c1b;
+    }
+
+    .content-card {
+      max-width: 820px;
+      width: 100%;
+      background: rgba(255, 250, 240, 0.92);
+      backdrop-filter: blur(2px);
+      border-radius: 32px;
+      box-shadow: 0 12px 28px rgba(140, 90, 40, 0.12), 0 6px 14px rgba(100, 60, 20, 0.08);
+      padding: 2.8rem 2.5rem;
+      margin: 1rem 0 2rem;
+      transition: all 0.2s ease;
+    }
+
+    /* 文章标题（博客式） */
+    .post-title {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #2f2417;
+      border-left: 5px solid #d49a6a;
+      padding-left: 1.2rem;
+      margin-bottom: 0.6rem;
+      line-height: 1.3;
+    }
+
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.8rem;
+      font-size: 0.88rem;
+      color: #8b765a;
+      margin-bottom: 1.8rem;
+      border-bottom: 1px dashed #dcc9b1;
+      padding-bottom: 0.75rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .meta-line span {
+      background: #f0e3d3;
+      padding: 0.1rem 0.9rem;
+      border-radius: 40px;
+    }
+
+    /* 导语 */
+    .lead {
+      font-size: 1.15rem;
+      background: #fcf6ed;
+      padding: 1.25rem 1.5rem;
+      border-radius: 24px;
+      margin: 1.2rem 0 2rem 0;
+      color: #4a3826;
+      border: 1px solid #eedbc8;
+      box-shadow: inset 0 1px 3px rgba(255,245,230,0.8);
+    }
+
+    .lead p {
+      margin-bottom: 0.6rem;
+    }
+
+    .lead p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 段落正文 */
+    .post-body p {
+      margin: 1.4rem 0;
+      text-indent: 2em;
+      font-size: 1.04rem;
+      color: #3d2e1c;
+      word-break: break-word;
+    }
+
+    .post-body p:first-of-type {
+      margin-top: 0.2rem;
+    }
+
+    /* 引用提示块 */
+    .quote-note {
+      background: #f1e7db;
+      border-radius: 28px;
+      padding: 1.4rem 1.8rem;
+      margin: 2rem 0 1.8rem;
+      border-left: 6px solid #c3844e;
+      font-style: normal;
+      box-shadow: 0 2px 6px rgba(170, 130, 70, 0.08);
+    }
+
+    .quote-note strong {
+      display: inline-block;
+      font-weight: 600;
+      color: #6d4f2e;
+      margin-bottom: 0.2rem;
+    }
+
+    .quote-note i {
+      font-style: italic;
+      color: #7f623e;
+    }
+
+    /* 场景小卡片 —— 用圆角按钮感链接 */
+    .scene-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.8rem 0 1rem;
+    }
+
+    .scene-item {
+      background: #f4eadc;
+      padding: 0.9rem 1.4rem;
+      border-radius: 60px;
+      font-size: 0.98rem;
+      color: #4f3b24;
+      border: 1px solid #e3cfb7;
+      box-shadow: 0 2px 4px rgba(160, 120, 70, 0.06);
+      transition: all 0.15s;
+      flex: 1 1 auto;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .scene-item a {
+      color: #8b5f34;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dotted #b58d65;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .scene-item a:hover {
+      color: #a76f3d;
+      border-bottom: 1px solid #a76f3d;
+    }
+
+    /* 圆角链接按钮（但不用按钮感词） */
+    .inline-link {
+      color: #9a6c40;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.05rem 0.35rem;
+      border-radius: 12px;
+      background: #f4e7d7;
+      transition: background 0.15s, color 0.15s;
+      border-bottom: 1px solid #dbb994;
+    }
+
+    .inline-link:hover {
+      background: #ddc4a7;
+      color: #63492b;
+    }
+
+    /* 访问句 (柔和) */
+    .visit-note {
+      background: #faf1e5;
+      border-radius: 40px;
+      padding: 1.2rem 2rem;
+      margin: 2.2rem 0 0.5rem;
+      text-align: center;
+      font-size: 1.05rem;
+      border: 1px solid #e5cfb5;
+      color: #3f311f;
+      line-height: 1.6;
+      box-shadow: 0 2px 5px rgba(140, 100, 50, 0.05);
+    }
+
+    .visit-note a {
+      color: #915f33;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.2rem 0.4rem;
+      border-radius: 30px;
+      background: #f4e3cf;
+      transition: background 0.2s;
+    }
+
+    .visit-note a:hover {
+      background: #ddc09f;
+      color: #523a21;
+    }
+
+    .footer-sub {
+      font-size: 0.9rem;
+      color: #7a684e;
+      text-align: center;
+      margin-top: 2.5rem;
+      opacity: 0.7;
+      border-top: 1px solid #dac9b4;
+      padding-top: 1.2rem;
+      letter-spacing: 0.3px;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #d9c2a8, transparent);
+      margin: 1.8rem 0;
+    }
+
+    /* 响应式 */
+    @media (max-width: 680px) {
+      body {
+        padding: 1rem 0.8rem;
+      }
+      .content-card {
+        padding: 1.8rem 1.2rem;
+        border-radius: 28px;
+      }
+      .post-title {
+        font-size: 1.7rem;
+        padding-left: 0.8rem;
+      }
+      .lead {
+        padding: 1rem 1.2rem;
+        font-size: 1rem;
+      }
+      .post-body p {
+        font-size: 1rem;
+        text-indent: 1.8em;
+      }
+      .quote-note {
+        padding: 1.2rem 1.2rem;
+      }
+      .scene-grid {
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+      .scene-item {
+        border-radius: 40px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .meta-line {
+        flex-direction: column;
+        gap: 0.3rem;
+        align-items: flex-start;
+      }
+      .visit-note {
+        padding: 1rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+
+    <!-- 博客式标题 -->
+    <h1 class="post-title">日常对照：资料查阅中的一点延伸</h1>
+    <div class="meta-line">
+      <span>📋 阅读笔记</span>
+      <span>🕊️ 流畅叙事</span>
+      <span>🔖 体育 · 信息</span>
+    </div>
+
+    <!-- 导语：从日常查询开始 -->
+    <div class="lead">
+      <p>有时只是随手想查一下比赛时间、转会动态或联赛数据，却顺着一条条目滑向更宽的角落。这种零散的“对照阅读”往往比计划中的浏览更有收获。</p>
+      <p>本文围绕体育信息日常查找中的几个侧面，聊一聊如何让碎片查询与延伸阅读自然衔接。</p>
+    </div>
+
+    <!-- 正文段落 -->
+    <div class="post-body">
+      <p>习惯把体育信息当作日常背景音。早晨通勤时翻几眼赛程表，午休扫一眼积分榜，晚上再回味几段赛事回顾。但大部分时候，我们只是被动接收推送，很少主动把不同条目放在一起对照。比如某支球队的客场胜率与主场的差异，或者某位球员在不同赛事中的效率变化——这些数据往往分散在多个页面里。</p>
+
+      <p>另一个常见的场景是：看到一篇综述提到“过去五个赛季的防守数据对比”，但原文只给了结论，没有附上原始表格。这时候就需要自己分别检索每个赛季、每项统计。好的聚合平台能减少这种来回跳转的麻烦，让对照变得流畅。这也是为什么不少人习惯在浏览器里固定几个常用体育信息源，其中就包括像 <a href="https://portal-ppsport.com" class="inline-link">pp体育</a> 这样内容板块清晰的站点。</p>
+
+      <p>延伸阅读同样依赖信息的可追溯性。假如你在某篇分析里读到“本赛季中后场出球成功率比上季提高7%”，很自然会想去看原始数据接口、球员热图以及战术变化。单纯靠记忆或零散截图很难拼出全貌。一个结构分明的门户，能让你从一篇报道自然跳到相关统计、视频集锦甚至历史对比，而不用重新搜索。</p>
+
+      <p>偶尔也会遇到信息过载：一屏同时显示积分、射手榜、赛程、新闻推送。这时候适当的筛选和栏目分区显得珍贵。好的页面设计不是把所有东西堆在首页，而是让用户按需展开。就像你走进一间资料室，书架上有标签，而不是满地散纸。</p>
+    </div>
+
+    <!-- 引用提示（摘录风格） -->
+    <div class="quote-note">
+      <strong>📎 随手摘 ·</strong><br>
+      <i>“对照本身即是一种整理。当你把不同来源的同一项数据并列，隐藏的偏差或规律自然浮现。体育统计尤其如此——赛果、盘带、触球次数，每一条单独看只是数字，放在一起就成了故事。”</i>
+    </div>
+
+    <!-- 场景小卡片（带链接） -->
+    <div class="scene-grid">
+      <div class="scene-item">🏟️ 查询赛程时顺便看历史交锋记录</div>
+      <div class="scene-item">📊 比较两队近期射门转化率</div>
+      <div class="scene-item">🔗 从战报链接跳转至 <a href="https://portal-ppsport.com">pp体育</a> 专区</div>
+      <div class="scene-item">📖 延伸阅读：战术分析同源检索</div>
+    </div>
+
+    <hr>
+
+    <!-- 访问句：自然嵌入链接 -->
+    <div class="visit-note">
+      如果你想在整理体育资料时有一个相对稳定的起点，<br>
+      可以试试将 <a href="https://portal-ppsport.com">pp体育</a> 加入书签栏，<br>
+      方便随时对照赛季数据、赛事日程及延伸报道。
+    </div>
+
+    <!-- 轻量 FAQ 摘要风格 -->
+    <div style="margin-top: 1.8rem; background: #faf3ea; border-radius: 28px; padding: 1.2rem 1.6rem; border: 1px solid #e5d1b8;">
+      <p style="font-weight: 500; margin-bottom: 0.3rem; color: #4c3720;">❓ 一些随手想到的</p>
+      <ul style="list-style: none; padding: 0; font-size: 0.98rem; color: #4b3a26;">
+        <li style="margin-bottom: 0.5rem;">→ 从哪里开始对照比较方便？首页导航里联赛、数据、视频分栏清晰即可。</li>
+        <li style="margin-bottom: 0.5rem;">→ 延伸阅读的资料会过时吗？多数平台会标注更新日期，留意时间就好。</li>
+        <li style="margin-bottom: 0.2rem;">→ 怎么避免信息太杂？先锁定一个板块，比如只看英超或西甲，再慢慢拓展。</li>
+      </ul>
+    </div>
+
+    <div class="footer-sub">
+      — 记于一次普通的信息检索 · 不匆忙，也不潦草 —
+    </div>
+  </div>
+</body>
+</html>
